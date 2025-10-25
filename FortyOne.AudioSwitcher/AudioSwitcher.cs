@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Media;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
@@ -1296,9 +1297,12 @@ namespace FortyOne.AudioSwitcher
                     return;
 
                 await hk.Device.SetAsDefaultAsync();
-
+                
                 if (Program.Settings.DualSwitchMode)
                     await hk.Device.SetAsDefaultCommunicationsAsync();
+
+                SystemSounds.Asterisk.Play();
+                CenterToast.Show(hk.Device.Name);
             }
         }
 
