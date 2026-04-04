@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using WindowsInput;
@@ -37,7 +38,36 @@ namespace FortyOne.AudioSwitcher.HotKeyData
 
         public IDevice Device
         {
-            get { return AudioDeviceManager.Controller.GetDevice(DeviceId); }
+            get
+            {
+                // TODO: ANTON
+
+                var device = AudioDeviceManager.Controller.GetDevice(DeviceId);
+
+                if (device == null)
+                {
+                    // find fallback device automatically by name!!!
+
+                    // the folloing GUIDs are just guids that were detected when I registered all the hotkeys for the first time
+
+                    var devices = AudioDeviceManager.Controller.GetDevices(DeviceType.Playback).Where(d => d.State == DeviceState.Active);
+                    if (DeviceId.ToString() == "7271d661-03bb-4090-a771-d2112797fdf8") // WIN + ALT + 1
+                    {
+                        // find new alternative by name
+                        device = devices.FirstOrDefault(d => d.FullName.Contains("TOPPING"));
+                    } else if (DeviceId.ToString() == "c1a3b04e-a222-4c20-9bb7-1caa886ffc38")  // WIN + ALT + 2
+                    {
+                        // find new alternative by name
+                        device = devices.FirstOrDefault(d => d.FullName.Contains("MONITOR"));
+                    } else if (DeviceId.ToString() == "beb4711c-62eb-4b65-9ddc-d4536239b1ec") // WIN + ALT + 3
+                    {
+                        // find new alternative by name
+                        device = devices.FirstOrDefault(d => d.FullName.Contains("YAMAHA"));
+                    }
+                }
+
+                return device;
+            }
         }
 
         public string DeviceName
