@@ -1293,7 +1293,7 @@ namespace FortyOne.AudioSwitcher
             {
                 var hk = sender as HotKey;
 
-                if (hk.Device == null || hk.Device.IsDefaultDevice)
+                if (hk.Device == null)// || hk.Device.IsDefaultDevice) // always select even if already selected
                     return;
 
                 await hk.Device.SetAsDefaultAsync();
