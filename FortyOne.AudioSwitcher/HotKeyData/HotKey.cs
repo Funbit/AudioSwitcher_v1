@@ -54,7 +54,7 @@ namespace FortyOne.AudioSwitcher.HotKeyData
                     if (DeviceId.ToString() == "7271d661-03bb-4090-a771-d2112797fdf8") // WIN + ALT + 1
                     {
                         // find new alternative by name
-                        device = devices.FirstOrDefault(d => d.FullName.Contains("TOPPING"));
+                        device = devices.FirstOrDefault(d => d.FullName.Contains("TOPPING") || d.FullName.Contains("HEADPHONES"));
                     } else if (DeviceId.ToString() == "c1a3b04e-a222-4c20-9bb7-1caa886ffc38")  // WIN + ALT + 2
                     {
                         // find new alternative by name
@@ -62,7 +62,7 @@ namespace FortyOne.AudioSwitcher.HotKeyData
                     } else if (DeviceId.ToString() == "beb4711c-62eb-4b65-9ddc-d4536239b1ec") // WIN + ALT + 3
                     {
                         // find new alternative by name
-                        device = devices.FirstOrDefault(d => d.FullName.Contains("YAMAHA"));
+                        device = devices.FirstOrDefault(d => d.FullName.Contains("YAMAHA") || d.FullName.Contains("TV"));
                     }
                 }
 
